@@ -1,0 +1,8 @@
+{
+  "scope": "浏览器 Fetch 请求状态与中止控制器，校验 HTTP 方法、取消令牌与响应状态码并归类 2xx 成功响应。",
+  "domain": "取消标志、HTTP 方法与响应状态码共 48 组请求验证。",
+  "mutant": [
+    "    if aborted {",
+    "    if false {"
+  ]
+}

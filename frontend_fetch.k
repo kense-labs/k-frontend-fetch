@@ -1,7 +1,7 @@
 namespace frontend_fetch;
 
 import std;
-import .internal.core;
+import .internal.frontend_fetch_core;
 
 struct FetchResult {
     ok:      bool = false,
@@ -22,11 +22,11 @@ fn send_request(method: i64, body_len: i64, aborted: bool, status: i64) -> Fetch
     if aborted {
         return FetchResult { ok: false, rc: 1, .. };
     }
-    if !core::valid_method(method) || body_len < 0 || status < 100 || status > 599 {
+    if !frontend_fetch_core::valid_method(method) || body_len < 0 || status < 100 || status > 599 {
         return FetchResult { ok: false, rc: 2, .. };
     }
     if method == 1 && body_len > 0 {
         return FetchResult { ok: false, rc: 3, .. };
     }
-    return FetchResult { ok: true, rc: 0, http_ok: core::is_ok_status(status), status: status };
+    return FetchResult { ok: true, rc: 0, http_ok: frontend_fetch_core::is_ok_status(status), status: status };
 }

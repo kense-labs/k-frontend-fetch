@@ -1,6 +1,6 @@
 package {
     name = "frontend_fetch"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1343 K 浏览器请求接口 (用户界面 / 浏览器应用)"

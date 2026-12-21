@@ -10,7 +10,7 @@ struct FetchResult {
     status:  i64  = 0,
 }
 
-fn fetch_diagnostic(rc: i64) -> const u8[:] {
+inline fn fetch_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "request_aborted"; }
     if rc == 2 { return "invalid_method_or_status"; }
@@ -18,7 +18,7 @@ fn fetch_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn send_request(method: i64, body_len: i64, aborted: bool, status: i64) -> FetchResult {
+inline fn send_request(method: i64, body_len: i64, aborted: bool, status: i64) -> FetchResult {
     if aborted {
         return FetchResult { ok: false, rc: 1, .. };
     }
